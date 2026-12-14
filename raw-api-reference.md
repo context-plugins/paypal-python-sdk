@@ -2,11 +2,11 @@
 
 **Raw** endpoints, reached through `with_raw_response`, return `ApiResult[T, E]` and never raise for an API error. For the parsed endpoints, see [API Reference](api-reference.md).
 
-> Source: [PaypalClient](paypal/client.py)
+> Source: [PayPalServerSdkClient](pay_pal_server_sdk/client.py)
 
 ## Orders
 
-> Source: [Orders](paypal/apis/orders.py)
+> Source: [Orders](pay_pal_server_sdk/apis/orders.py)
 
 <details>
 <summary><code>def authorize_order(id_: str, *, pay_pal_mock_response: str | None = None, pay_pal_request_id: str | None = None, prefer: str | None = "return=minimal", pay_pal_client_metadata_id: str | None = None, pay_pal_auth_assertion: str | None = None, body: OrderAuthorizeRequest | OrderAuthorizeRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[OrderAuthorizeResponse, AuthorizeOrderErrorBody]</code></summary>
@@ -67,8 +67,8 @@ match result:
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
 | <code>pay_pal_client_metadata_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see PayPal-Auth-Assertion.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[OrderAuthorizeRequest](paypal/models/order_authorize_request.py) \| [OrderAuthorizeRequestDict](paypal/models/order_authorize_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[OrderAuthorizeRequest](pay_pal_server_sdk/models/order_authorize_request.py) \| [OrderAuthorizeRequestDict](pay_pal_server_sdk/models/order_authorize_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -78,18 +78,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[OrderAuthorizeResponse](paypal/models/order_authorize_response.py), [AuthorizeOrderErrorBody](paypal/errors/authorize_order_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[OrderAuthorizeResponse](pay_pal_server_sdk/models/order_authorize_response.py), [AuthorizeOrderErrorBody](pay_pal_server_sdk/errors/authorize_order_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[OrderAuthorizeResponse](paypal/models/order_authorize_response.py)</code> -- A successful response to an idempotent request returns the HTTP `200 OK` status code with a JSON response body that shows authorized payment details.
+**On `Success`**: `payload` is <code>[OrderAuthorizeResponse](pay_pal_server_sdk/models/order_authorize_response.py)</code> -- A successful response to an idempotent request returns the HTTP `200 OK` status code with a JSON response body that shows authorized payment details.
 
-**On `Failure`**: `error` is <code>[AuthorizeOrderErrorBody](paypal/errors/authorize_order_error.py)</code>
+**On `Failure`**: `error` is <code>[AuthorizeOrderErrorBody](pay_pal_server_sdk/errors/authorize_order_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -158,8 +158,8 @@ match result:
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
 | <code>pay_pal_client_metadata_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see PayPal-Auth-Assertion.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[OrderCaptureRequest](paypal/models/order_capture_request.py) \| [OrderCaptureRequestDict](paypal/models/order_capture_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[OrderCaptureRequest](pay_pal_server_sdk/models/order_capture_request.py) \| [OrderCaptureRequestDict](pay_pal_server_sdk/models/order_capture_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -169,18 +169,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Order](paypal/models/order.py), [CaptureOrderErrorBody](paypal/errors/capture_order_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Order](pay_pal_server_sdk/models/order.py), [CaptureOrderErrorBody](pay_pal_server_sdk/errors/capture_order_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Order](paypal/models/order.py)</code> -- A successful response to an idempotent request returns the HTTP `200 OK` status code with a JSON response body that shows captured payment details.
+**On `Success`**: `payload` is <code>[Order](pay_pal_server_sdk/models/order.py)</code> -- A successful response to an idempotent request returns the HTTP `200 OK` status code with a JSON response body that shows captured payment details.
 
-**On `Failure`**: `error` is <code>[CaptureOrderErrorBody](paypal/errors/capture_order_error.py)</code>
+**On `Failure`**: `error` is <code>[CaptureOrderErrorBody](pay_pal_server_sdk/errors/capture_order_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -247,8 +247,8 @@ match result:
 | <code>pay_pal_client_metadata_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see PayPal-Auth-Assertion.<br>**Default**: <code>None</code> |
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
-| <code>body</code> | <code>[ConfirmOrderRequest](paypal/models/confirm_order_request.py) \| [ConfirmOrderRequestDict](paypal/models/confirm_order_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ConfirmOrderRequest](pay_pal_server_sdk/models/confirm_order_request.py) \| [ConfirmOrderRequestDict](pay_pal_server_sdk/models/confirm_order_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -258,18 +258,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Order](paypal/models/order.py), [ConfirmOrderErrorBody](paypal/errors/confirm_order_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Order](pay_pal_server_sdk/models/order.py), [ConfirmOrderErrorBody](pay_pal_server_sdk/errors/confirm_order_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Order](paypal/models/order.py)</code> -- A successful request indicates that the payment source was added to the Order. A successful request returns the HTTP `200 OK` status code with a JSON response body that shows order details.
+**On `Success`**: `payload` is <code>[Order](pay_pal_server_sdk/models/order.py)</code> -- A successful request indicates that the payment source was added to the Order. A successful request returns the HTTP `200 OK` status code with a JSON response body that shows order details.
 
-**On `Failure`**: `error` is <code>[ConfirmOrderErrorBody](paypal/errors/confirm_order_error.py)</code>
+**On `Failure`**: `error` is <code>[ConfirmOrderErrorBody](pay_pal_server_sdk/errors/confirm_order_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 403, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -350,14 +350,14 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[OrderRequest](paypal/models/order_request.py) \| [OrderRequestDict](paypal/models/order_request.py)</code> | The request body. |
+| <code>body</code> | <code>[OrderRequest](pay_pal_server_sdk/models/order_request.py) \| [OrderRequestDict](pay_pal_server_sdk/models/order_request.py)</code> | The request body. |
 | <code>pay_pal_mock_response</code> | <code>str \| None</code> | PayPal's REST API uses a request header to invoke negative testing in the sandbox. This header configures the sandbox into a negative testing state for transactions that include the merchant.<br>**Default**: <code>None</code> |
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 6 hours. The API callers can request the times to up to 72 hours by speaking to their Account Manager. It is mandatory for all single-step create order calls (E.g. Create Order Request with payment source information like Card, PayPal.vault_id, PayPal.billing_agreement_id, etc).<br>**Default**: <code>None</code> |
 | <code>pay_pal_partner_attribution_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>pay_pal_client_metadata_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see PayPal-Auth-Assertion.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -367,18 +367,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Order](paypal/models/order.py), [CreateOrderErrorBody](paypal/errors/create_order_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Order](pay_pal_server_sdk/models/order.py), [CreateOrderErrorBody](pay_pal_server_sdk/errors/create_order_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Order](paypal/models/order.py)</code> -- A successful response to an idempotent request returns the HTTP `200 OK` status code with a JSON response body that shows order details.
+**On `Success`**: `payload` is <code>[Order](pay_pal_server_sdk/models/order.py)</code> -- A successful response to an idempotent request returns the HTTP `200 OK` status code with a JSON response body that shows order details.
 
-**On `Failure`**: `error` is <code>[CreateOrderErrorBody](paypal/errors/create_order_error.py)</code>
+**On `Failure`**: `error` is <code>[CreateOrderErrorBody](pay_pal_server_sdk/errors/create_order_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 422 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 422 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -446,9 +446,9 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the order that the tracking information is associated with. |
-| <code>body</code> | <code>[OrderTrackerRequest](paypal/models/order_tracker_request.py) \| [OrderTrackerRequestDict](paypal/models/order_tracker_request.py)</code> | The request body. |
+| <code>body</code> | <code>[OrderTrackerRequest](pay_pal_server_sdk/models/order_tracker_request.py) \| [OrderTrackerRequestDict](pay_pal_server_sdk/models/order_tracker_request.py)</code> | The request body. |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see PayPal-Auth-Assertion.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -458,18 +458,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Order](paypal/models/order.py), [CreateOrderTrackingErrorBody](paypal/errors/create_order_tracking_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Order](pay_pal_server_sdk/models/order.py), [CreateOrderTrackingErrorBody](pay_pal_server_sdk/errors/create_order_tracking_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Order](paypal/models/order.py)</code> -- A successful response to an idempotent request returns the HTTP `200 OK` status code with a JSON response body that shows tracker details.
+**On `Success`**: `payload` is <code>[Order](pay_pal_server_sdk/models/order.py)</code> -- A successful response to an idempotent request returns the HTTP `200 OK` status code with a JSON response body that shows tracker details.
 
-**On `Failure`**: `error` is <code>[CreateOrderTrackingErrorBody](paypal/errors/create_order_tracking_error.py)</code>
+**On `Failure`**: `error` is <code>[CreateOrderTrackingErrorBody](pay_pal_server_sdk/errors/create_order_tracking_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 404, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 403, 404, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -536,7 +536,7 @@ match result:
 | <code>fields</code> | <code>str \| None</code> | A comma-separated list of fields that should be returned for the order. Valid filter field is `payment_source`.<br>**Default**: <code>None</code> |
 | <code>pay_pal_mock_response</code> | <code>str \| None</code> | PayPal's REST API uses a request header to invoke negative testing in the sandbox. This header configures the sandbox into a negative testing state for transactions that include the merchant.<br>**Default**: <code>None</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see PayPal-Auth-Assertion.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -546,18 +546,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Order](paypal/models/order.py), [GetOrderErrorBody](paypal/errors/get_order_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Order](pay_pal_server_sdk/models/order.py), [GetOrderErrorBody](pay_pal_server_sdk/errors/get_order_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Order](paypal/models/order.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows order details.
+**On `Success`**: `payload` is <code>[Order](pay_pal_server_sdk/models/order.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows order details.
 
-**On `Failure`**: `error` is <code>[GetOrderErrorBody](paypal/errors/get_order_error.py)</code>
+**On `Failure`**: `error` is <code>[GetOrderErrorBody](pay_pal_server_sdk/errors/get_order_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 404 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 404 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -623,8 +623,8 @@ match result:
 | <code>id_</code> | <code>str</code> | The ID of the order to update. |
 | <code>pay_pal_mock_response</code> | <code>str \| None</code> | PayPal's REST API uses a request header to invoke negative testing in the sandbox. This header configures the sandbox into a negative testing state for transactions that include the merchant.<br>**Default**: <code>None</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see PayPal-Auth-Assertion.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>list&#91;[Patch](paypal/models/patch.py) \| [PatchDict](paypal/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>list&#91;[Patch](pay_pal_server_sdk/models/patch.py) \| [PatchDict](pay_pal_server_sdk/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -634,18 +634,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [PatchOrderErrorBody](paypal/errors/patch_order_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [PatchOrderErrorBody](pay_pal_server_sdk/errors/patch_order_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[PatchOrderErrorBody](paypal/errors/patch_order_error.py)</code>
+**On `Failure`**: `error` is <code>[PatchOrderErrorBody](pay_pal_server_sdk/errors/patch_order_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 404, 422 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 404, 422 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -711,8 +711,8 @@ match result:
 | <code>id_</code> | <code>str</code> | The ID of the order that the tracking information is associated with. |
 | <code>tracker_id</code> | <code>str</code> | The order tracking ID. |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see PayPal-Auth-Assertion.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>list&#91;[Patch](paypal/models/patch.py) \| [PatchDict](paypal/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>list&#91;[Patch](pay_pal_server_sdk/models/patch.py) \| [PatchDict](pay_pal_server_sdk/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -722,18 +722,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [UpdateOrderTrackingErrorBody](paypal/errors/update_order_tracking_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [UpdateOrderTrackingErrorBody](pay_pal_server_sdk/errors/update_order_tracking_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[UpdateOrderTrackingErrorBody](paypal/errors/update_order_tracking_error.py)</code>
+**On `Failure`**: `error` is <code>[UpdateOrderTrackingErrorBody](pay_pal_server_sdk/errors/update_order_tracking_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 404, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 403, 404, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -745,7 +745,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Payments
 
-> Source: [Payments](paypal/apis/payments.py)
+> Source: [Payments](pay_pal_server_sdk/apis/payments.py)
 
 <details>
 <summary><code>def capture_authorized_payment(authorization_id: str, *, pay_pal_mock_response: str | None = None, pay_pal_request_id: str | None = None, prefer: str | None = "return=minimal", pay_pal_auth_assertion: str | None = None, body: CaptureRequest | CaptureRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CapturedPayment, CaptureAuthorizedPaymentErrorBody]</code></summary>
@@ -805,8 +805,8 @@ match result:
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 45 days.<br>**Default**: <code>None</code> |
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see [PayPal-Auth-Assertion](/docs/api/reference/api-requests/#paypal-auth-assertion). Note:For three party transactions in which a partner is managing the API calls on behalf of a merchant, the partner must identify the merchant using either a PayPal-Auth-Assertion header or an access token with target_subject.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[CaptureRequest](paypal/models/capture_request.py) \| [CaptureRequestDict](paypal/models/capture_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CaptureRequest](pay_pal_server_sdk/models/capture_request.py) \| [CaptureRequestDict](pay_pal_server_sdk/models/capture_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -816,19 +816,19 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[CapturedPayment](paypal/models/captured_payment.py), [CaptureAuthorizedPaymentErrorBody](paypal/errors/capture_authorized_payment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[CapturedPayment](pay_pal_server_sdk/models/captured_payment.py), [CaptureAuthorizedPaymentErrorBody](pay_pal_server_sdk/errors/capture_authorized_payment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CapturedPayment](paypal/models/captured_payment.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows captured payment details.
+**On `Success`**: `payload` is <code>[CapturedPayment](pay_pal_server_sdk/models/captured_payment.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows captured payment details.
 
-**On `Failure`**: `error` is <code>[CaptureAuthorizedPaymentErrorBody](paypal/errors/capture_authorized_payment_error.py)</code>
+**On `Failure`**: `error` is <code>[CaptureAuthorizedPaymentErrorBody](pay_pal_server_sdk/errors/capture_authorized_payment_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 409, 422 | <code>[Error](paypal/models/error.py)</code> |
-| 500 | <code>[RawError](paypal/core/results.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 409, 422 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| 500 | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -894,7 +894,7 @@ match result:
 | <code>authorization_id</code> | <code>str</code> | The ID of the authorized payment for which to show details. |
 | <code>pay_pal_mock_response</code> | <code>str \| None</code> | PayPal's REST API uses a request header to invoke negative testing in the sandbox. This header configures the sandbox into a negative testing state for transactions that include the merchant.<br>**Default**: <code>None</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see [PayPal-Auth-Assertion](/docs/api/reference/api-requests/#paypal-auth-assertion). Note:For three party transactions in which a partner is managing the API calls on behalf of a merchant, the partner must identify the merchant using either a PayPal-Auth-Assertion header or an access token with target_subject.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -904,19 +904,19 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[PaymentAuthorization](paypal/models/payment_authorization.py), [GetAuthorizedPaymentErrorBody](paypal/errors/get_authorized_payment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[PaymentAuthorization](pay_pal_server_sdk/models/payment_authorization.py), [GetAuthorizedPaymentErrorBody](pay_pal_server_sdk/errors/get_authorized_payment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[PaymentAuthorization](paypal/models/payment_authorization.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows authorization details.
+**On `Success`**: `payload` is <code>[PaymentAuthorization](pay_pal_server_sdk/models/payment_authorization.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows authorization details.
 
-**On `Failure`**: `error` is <code>[GetAuthorizedPaymentErrorBody](paypal/errors/get_authorized_payment_error.py)</code>
+**On `Failure`**: `error` is <code>[GetAuthorizedPaymentErrorBody](pay_pal_server_sdk/errors/get_authorized_payment_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 404 | <code>[Error](paypal/models/error.py)</code> |
-| 500 | <code>[RawError](paypal/core/results.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 403, 404 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| 500 | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -981,7 +981,7 @@ match result:
 | --- | --- | --- |
 | <code>capture_id</code> | <code>str</code> | The PayPal-generated ID for the captured payment for which to show details. |
 | <code>pay_pal_mock_response</code> | <code>str \| None</code> | PayPal's REST API uses a request header to invoke negative testing in the sandbox. This header configures the sandbox into a negative testing state for transactions that include the merchant.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -991,19 +991,19 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[CapturedPayment](paypal/models/captured_payment.py), [GetCapturedPaymentErrorBody](paypal/errors/get_captured_payment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[CapturedPayment](pay_pal_server_sdk/models/captured_payment.py), [GetCapturedPaymentErrorBody](pay_pal_server_sdk/errors/get_captured_payment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CapturedPayment](paypal/models/captured_payment.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows captured payment details.
+**On `Success`**: `payload` is <code>[CapturedPayment](pay_pal_server_sdk/models/captured_payment.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows captured payment details.
 
-**On `Failure`**: `error` is <code>[GetCapturedPaymentErrorBody](paypal/errors/get_captured_payment_error.py)</code>
+**On `Failure`**: `error` is <code>[GetCapturedPaymentErrorBody](pay_pal_server_sdk/errors/get_captured_payment_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 404 | <code>[Error](paypal/models/error.py)</code> |
-| 500 | <code>[RawError](paypal/core/results.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 403, 404 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| 500 | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1069,7 +1069,7 @@ match result:
 | <code>refund_id</code> | <code>str</code> | The PayPal-generated ID for the refund for which to show details. |
 | <code>pay_pal_mock_response</code> | <code>str \| None</code> | PayPal's REST API uses a request header to invoke negative testing in the sandbox. This header configures the sandbox into a negative testing state for transactions that include the merchant.<br>**Default**: <code>None</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see [PayPal-Auth-Assertion](/docs/api/reference/api-requests/#paypal-auth-assertion). Note:For three party transactions in which a partner is managing the API calls on behalf of a merchant, the partner must identify the merchant using either a PayPal-Auth-Assertion header or an access token with target_subject.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1079,19 +1079,19 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Refund](paypal/models/refund.py), [GetRefundErrorBody](paypal/errors/get_refund_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Refund](pay_pal_server_sdk/models/refund.py), [GetRefundErrorBody](pay_pal_server_sdk/errors/get_refund_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Refund](paypal/models/refund.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows refund details.
+**On `Success`**: `payload` is <code>[Refund](pay_pal_server_sdk/models/refund.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows refund details.
 
-**On `Failure`**: `error` is <code>[GetRefundErrorBody](paypal/errors/get_refund_error.py)</code>
+**On `Failure`**: `error` is <code>[GetRefundErrorBody](pay_pal_server_sdk/errors/get_refund_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 404 | <code>[Error](paypal/models/error.py)</code> |
-| 500 | <code>[RawError](paypal/core/results.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 403, 404 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| 500 | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1158,8 +1158,8 @@ match result:
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 45 days.<br>**Default**: <code>None</code> |
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see [PayPal-Auth-Assertion](/docs/api/reference/api-requests/#paypal-auth-assertion). Note:For three party transactions in which a partner is managing the API calls on behalf of a merchant, the partner must identify the merchant using either a PayPal-Auth-Assertion header or an access token with target_subject.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[ReauthorizeRequest](paypal/models/reauthorize_request.py) \| [ReauthorizeRequestDict](paypal/models/reauthorize_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ReauthorizeRequest](pay_pal_server_sdk/models/reauthorize_request.py) \| [ReauthorizeRequestDict](pay_pal_server_sdk/models/reauthorize_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1169,19 +1169,19 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[PaymentAuthorization](paypal/models/payment_authorization.py), [ReauthorizePaymentErrorBody](paypal/errors/reauthorize_payment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[PaymentAuthorization](pay_pal_server_sdk/models/payment_authorization.py), [ReauthorizePaymentErrorBody](pay_pal_server_sdk/errors/reauthorize_payment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[PaymentAuthorization](paypal/models/payment_authorization.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows the reauthorized payment details.
+**On `Success`**: `payload` is <code>[PaymentAuthorization](pay_pal_server_sdk/models/payment_authorization.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows the reauthorized payment details.
 
-**On `Failure`**: `error` is <code>[ReauthorizePaymentErrorBody](paypal/errors/reauthorize_payment_error.py)</code>
+**On `Failure`**: `error` is <code>[ReauthorizePaymentErrorBody](pay_pal_server_sdk/errors/reauthorize_payment_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422 | <code>[Error](paypal/models/error.py)</code> |
-| 500 | <code>[RawError](paypal/core/results.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| 500 | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1249,8 +1249,8 @@ match result:
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 45 days.<br>**Default**: <code>None</code> |
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see [PayPal-Auth-Assertion](/docs/api/reference/api-requests/#paypal-auth-assertion). Note:For three party transactions in which a partner is managing the API calls on behalf of a merchant, the partner must identify the merchant using either a PayPal-Auth-Assertion header or an access token with target_subject.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[RefundRequest](paypal/models/refund_request.py) \| [RefundRequestDict](paypal/models/refund_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[RefundRequest](pay_pal_server_sdk/models/refund_request.py) \| [RefundRequestDict](pay_pal_server_sdk/models/refund_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1260,19 +1260,19 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Refund](paypal/models/refund.py), [RefundCapturedPaymentErrorBody](paypal/errors/refund_captured_payment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Refund](pay_pal_server_sdk/models/refund.py), [RefundCapturedPaymentErrorBody](pay_pal_server_sdk/errors/refund_captured_payment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Refund](paypal/models/refund.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows refund details.
+**On `Success`**: `payload` is <code>[Refund](pay_pal_server_sdk/models/refund.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows refund details.
 
-**On `Failure`**: `error` is <code>[RefundCapturedPaymentErrorBody](paypal/errors/refund_captured_payment_error.py)</code>
+**On `Failure`**: `error` is <code>[RefundCapturedPaymentErrorBody](pay_pal_server_sdk/errors/refund_captured_payment_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 409, 422 | <code>[Error](paypal/models/error.py)</code> |
-| 500 | <code>[RawError](paypal/core/results.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 409, 422 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| 500 | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1340,7 +1340,7 @@ match result:
 | <code>pay_pal_auth_assertion</code> | <code>str \| None</code> | An API-caller-provided JSON Web Token (JWT) assertion that identifies the merchant. For details, see [PayPal-Auth-Assertion](/docs/api/reference/api-requests/#paypal-auth-assertion). Note:For three party transactions in which a partner is managing the API calls on behalf of a merchant, the partner must identify the merchant using either a PayPal-Auth-Assertion header or an access token with target_subject.<br>**Default**: <code>None</code> |
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 45 days.<br>**Default**: <code>None</code> |
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1350,19 +1350,19 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[PaymentAuthorization](paypal/models/payment_authorization.py), [VoidPaymentErrorBody](paypal/errors/void_payment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[PaymentAuthorization](pay_pal_server_sdk/models/payment_authorization.py), [VoidPaymentErrorBody](pay_pal_server_sdk/errors/void_payment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[PaymentAuthorization](paypal/models/payment_authorization.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows authorization details. This response is returned when the Prefer header is set to return=representation.
+**On `Success`**: `payload` is <code>[PaymentAuthorization](pay_pal_server_sdk/models/payment_authorization.py)</code> -- A successful request returns the HTTP 200 OK status code and a JSON response body that shows authorization details. This response is returned when the Prefer header is set to return=representation.
 
-**On `Failure`**: `error` is <code>[VoidPaymentErrorBody](paypal/errors/void_payment_error.py)</code>
+**On `Failure`**: `error` is <code>[VoidPaymentErrorBody](pay_pal_server_sdk/errors/void_payment_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 404, 409, 422 | <code>[Error](paypal/models/error.py)</code> |
-| 500 | <code>[RawError](paypal/core/results.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 403, 404, 409, 422 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| 500 | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1374,7 +1374,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Subscriptions
 
-> Source: [Subscriptions](paypal/apis/subscriptions.py)
+> Source: [Subscriptions](pay_pal_server_sdk/apis/subscriptions.py)
 
 <details>
 <summary><code>def activate_billing_plan(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, ActivateBillingPlanErrorBody]</code></summary>
@@ -1430,7 +1430,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the plan. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1440,18 +1440,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [ActivateBillingPlanErrorBody](paypal/errors/activate_billing_plan_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [ActivateBillingPlanErrorBody](pay_pal_server_sdk/errors/activate_billing_plan_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[ActivateBillingPlanErrorBody](paypal/errors/activate_billing_plan_error.py)</code>
+**On `Failure`**: `error` is <code>[ActivateBillingPlanErrorBody](pay_pal_server_sdk/errors/activate_billing_plan_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1515,8 +1515,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the subscription. |
-| <code>body</code> | <code>[ActivateSubscriptionRequest](paypal/models/activate_subscription_request.py) \| [ActivateSubscriptionRequestDict](paypal/models/activate_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ActivateSubscriptionRequest](pay_pal_server_sdk/models/activate_subscription_request.py) \| [ActivateSubscriptionRequestDict](pay_pal_server_sdk/models/activate_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1526,18 +1526,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [ActivateSubscriptionErrorBody](paypal/errors/activate_subscription_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [ActivateSubscriptionErrorBody](pay_pal_server_sdk/errors/activate_subscription_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[ActivateSubscriptionErrorBody](paypal/errors/activate_subscription_error.py)</code>
+**On `Failure`**: `error` is <code>[ActivateSubscriptionErrorBody](pay_pal_server_sdk/errors/activate_subscription_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1601,8 +1601,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the subscription. |
-| <code>body</code> | <code>[CancelSubscriptionRequest](paypal/models/cancel_subscription_request.py) \| [CancelSubscriptionRequestDict](paypal/models/cancel_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CancelSubscriptionRequest](pay_pal_server_sdk/models/cancel_subscription_request.py) \| [CancelSubscriptionRequestDict](pay_pal_server_sdk/models/cancel_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1612,18 +1612,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [CancelSubscriptionErrorBody](paypal/errors/cancel_subscription_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [CancelSubscriptionErrorBody](pay_pal_server_sdk/errors/cancel_subscription_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[CancelSubscriptionErrorBody](paypal/errors/cancel_subscription_error.py)</code>
+**On `Failure`**: `error` is <code>[CancelSubscriptionErrorBody](pay_pal_server_sdk/errors/cancel_subscription_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1688,8 +1688,8 @@ match result:
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the subscription. |
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 72 hours.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[CaptureSubscriptionRequest](paypal/models/capture_subscription_request.py) \| [CaptureSubscriptionRequestDict](paypal/models/capture_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CaptureSubscriptionRequest](pay_pal_server_sdk/models/capture_subscription_request.py) \| [CaptureSubscriptionRequestDict](pay_pal_server_sdk/models/capture_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1699,18 +1699,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[SubscriptionTransactionDetails](paypal/models/subscription_transaction_details.py), [CaptureSubscriptionErrorBody](paypal/errors/capture_subscription_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[SubscriptionTransactionDetails](pay_pal_server_sdk/models/subscription_transaction_details.py), [CaptureSubscriptionErrorBody](pay_pal_server_sdk/errors/capture_subscription_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SubscriptionTransactionDetails](paypal/models/subscription_transaction_details.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
+**On `Success`**: `payload` is <code>[SubscriptionTransactionDetails](pay_pal_server_sdk/models/subscription_transaction_details.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
 
-**On `Failure`**: `error` is <code>[CaptureSubscriptionErrorBody](paypal/errors/capture_subscription_error.py)</code>
+**On `Failure`**: `error` is <code>[CaptureSubscriptionErrorBody](pay_pal_server_sdk/errors/capture_subscription_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1775,8 +1775,8 @@ match result:
 | --- | --- | --- |
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 72 hours.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[PlanRequest](paypal/models/plan_request.py) \| [PlanRequestDict](paypal/models/plan_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[PlanRequest](pay_pal_server_sdk/models/plan_request.py) \| [PlanRequestDict](pay_pal_server_sdk/models/plan_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1786,18 +1786,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[BillingPlan](paypal/models/billing_plan.py), [CreateBillingPlanErrorBody](paypal/errors/create_billing_plan_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[BillingPlan](pay_pal_server_sdk/models/billing_plan.py), [CreateBillingPlanErrorBody](pay_pal_server_sdk/errors/create_billing_plan_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BillingPlan](paypal/models/billing_plan.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows billing plan details.
+**On `Success`**: `payload` is <code>[BillingPlan](pay_pal_server_sdk/models/billing_plan.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows billing plan details.
 
-**On `Failure`**: `error` is <code>[CreateBillingPlanErrorBody](paypal/errors/create_billing_plan_error.py)</code>
+**On `Failure`**: `error` is <code>[CreateBillingPlanErrorBody](pay_pal_server_sdk/errors/create_billing_plan_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1863,8 +1863,8 @@ match result:
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, status and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 72 hours.<br>**Default**: <code>None</code> |
 | <code>pay_pal_client_metadata_id</code> | <code>str \| None</code> | The PayPal Client Metadata Id(CMID) is used to provide device-specific information to PayPal's risk engine. This is crucial for transactions that require device-specific risk assessments. Merchants typically use the Paypal SDK that automatically submits the CMID or they use tools like Fraudnet JS for web or Magnes JS for mobile to generate the CMID on the frontend and then pass it to the API as part of the request headers.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[CreateSubscriptionRequest](paypal/models/create_subscription_request.py) \| [CreateSubscriptionRequestDict](paypal/models/create_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[CreateSubscriptionRequest](pay_pal_server_sdk/models/create_subscription_request.py) \| [CreateSubscriptionRequestDict](pay_pal_server_sdk/models/create_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1874,18 +1874,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Subscription](paypal/models/subscription.py), [CreateSubscriptionErrorBody](paypal/errors/create_subscription_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Subscription](pay_pal_server_sdk/models/subscription.py), [CreateSubscriptionErrorBody](pay_pal_server_sdk/errors/create_subscription_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Subscription](paypal/models/subscription.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
+**On `Success`**: `payload` is <code>[Subscription](pay_pal_server_sdk/models/subscription.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
 
-**On `Failure`**: `error` is <code>[CreateSubscriptionErrorBody](paypal/errors/create_subscription_error.py)</code>
+**On `Failure`**: `error` is <code>[CreateSubscriptionErrorBody](pay_pal_server_sdk/errors/create_subscription_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1949,7 +1949,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the plan. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1959,18 +1959,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [DeactivateBillingPlanErrorBody](paypal/errors/deactivate_billing_plan_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [DeactivateBillingPlanErrorBody](pay_pal_server_sdk/errors/deactivate_billing_plan_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[DeactivateBillingPlanErrorBody](paypal/errors/deactivate_billing_plan_error.py)</code>
+**On `Failure`**: `error` is <code>[DeactivateBillingPlanErrorBody](pay_pal_server_sdk/errors/deactivate_billing_plan_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2034,7 +2034,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the plan. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2044,18 +2044,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[BillingPlan](paypal/models/billing_plan.py), [GetBillingPlanErrorBody](paypal/errors/get_billing_plan_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[BillingPlan](pay_pal_server_sdk/models/billing_plan.py), [GetBillingPlanErrorBody](pay_pal_server_sdk/errors/get_billing_plan_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BillingPlan](paypal/models/billing_plan.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows plan details.
+**On `Success`**: `payload` is <code>[BillingPlan](pay_pal_server_sdk/models/billing_plan.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows plan details.
 
-**On `Failure`**: `error` is <code>[GetBillingPlanErrorBody](paypal/errors/get_billing_plan_error.py)</code>
+**On `Failure`**: `error` is <code>[GetBillingPlanErrorBody](pay_pal_server_sdk/errors/get_billing_plan_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 404, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 403, 404, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2120,7 +2120,7 @@ match result:
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the subscription. |
 | <code>fields</code> | <code>str \| None</code> | List of fields that are to be returned in the response. Possible value for fields are last_failed_payment and plan.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2130,18 +2130,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[Subscription](paypal/models/subscription.py), [GetSubscriptionErrorBody](paypal/errors/get_subscription_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[Subscription](pay_pal_server_sdk/models/subscription.py), [GetSubscriptionErrorBody](pay_pal_server_sdk/errors/get_subscription_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Subscription](paypal/models/subscription.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
+**On `Success`**: `payload` is <code>[Subscription](pay_pal_server_sdk/models/subscription.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
 
-**On `Failure`**: `error` is <code>[GetSubscriptionErrorBody](paypal/errors/get_subscription_error.py)</code>
+**On `Failure`**: `error` is <code>[GetSubscriptionErrorBody](pay_pal_server_sdk/errors/get_subscription_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 404, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 401, 403, 404, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2209,7 +2209,7 @@ match result:
 | <code>page</code> | <code>int \| None</code> | A non-zero integer which is the start index of the entire list of items to return in the response. The combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns the next 20 items.<br>**Default**: <code>1</code> |
 | <code>total_required</code> | <code>bool \| None</code> | Indicates whether to show the total count in the response.<br>**Default**: <code>False</code> |
 | <code>prefer</code> | <code>str \| None</code> | The preferred server response upon successful completion of the request. Value is: return=minimal. The server returns a minimal response to optimize communication between the API caller and the server. A minimal response includes the id, name, description and HATEOAS links. return=representation. The server returns a complete resource representation, including the current state of the resource.<br>**Default**: <code>"return=minimal"</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2219,18 +2219,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[PlanCollection](paypal/models/plan_collection.py), [ListBillingPlansErrorBody](paypal/errors/list_billing_plans_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[PlanCollection](pay_pal_server_sdk/models/plan_collection.py), [ListBillingPlansErrorBody](pay_pal_server_sdk/errors/list_billing_plans_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[PlanCollection](paypal/models/plan_collection.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that lists billing plans.
+**On `Success`**: `payload` is <code>[PlanCollection](pay_pal_server_sdk/models/plan_collection.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that lists billing plans.
 
-**On `Failure`**: `error` is <code>[ListBillingPlansErrorBody](paypal/errors/list_billing_plans_error.py)</code>
+**On `Failure`**: `error` is <code>[ListBillingPlansErrorBody](pay_pal_server_sdk/errors/list_billing_plans_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2300,7 +2300,7 @@ match result:
 | <code>id_</code> | <code>str</code> | The ID of the subscription. |
 | <code>start_time</code> | <code>str</code> | The start time of the range of transactions to list. |
 | <code>end_time</code> | <code>str</code> | The end time of the range of transactions to list. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2310,18 +2310,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[TransactionsList](paypal/models/transactions_list.py), [ListSubscriptionTransactionsErrorBody](paypal/errors/list_subscription_transactions_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[TransactionsList](pay_pal_server_sdk/models/transactions_list.py), [ListSubscriptionTransactionsErrorBody](pay_pal_server_sdk/errors/list_subscription_transactions_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[TransactionsList](paypal/models/transactions_list.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
+**On `Success`**: `payload` is <code>[TransactionsList](pay_pal_server_sdk/models/transactions_list.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
 
-**On `Failure`**: `error` is <code>[ListSubscriptionTransactionsErrorBody](paypal/errors/list_subscription_transactions_error.py)</code>
+**On `Failure`**: `error` is <code>[ListSubscriptionTransactionsErrorBody](pay_pal_server_sdk/errors/list_subscription_transactions_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2394,7 +2394,7 @@ match result:
 | <code>page_size</code> | <code>int \| None</code> | The number of items to return in the response.<br>**Default**: <code>10</code> |
 | <code>page</code> | <code>int \| None</code> | A non-zero integer which is the start index of the entire list of items to return in the response. The combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns the next 20 items.<br>**Default**: <code>1</code> |
 | <code>customer_ids</code> | <code>list&#91;str&#93; \| None</code> | Filters the response by comma separated vault customer IDs (FSS subscriptions only).<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2404,18 +2404,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[SubscriptionCollection](paypal/models/subscription_collection.py), [ListSubscriptionsErrorBody](paypal/errors/list_subscriptions_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[SubscriptionCollection](pay_pal_server_sdk/models/subscription_collection.py), [ListSubscriptionsErrorBody](pay_pal_server_sdk/errors/list_subscriptions_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SubscriptionCollection](paypal/models/subscription_collection.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that lists the subscriptions.
+**On `Success`**: `payload` is <code>[SubscriptionCollection](pay_pal_server_sdk/models/subscription_collection.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that lists the subscriptions.
 
-**On `Failure`**: `error` is <code>[ListSubscriptionsErrorBody](paypal/errors/list_subscriptions_error.py)</code>
+**On `Failure`**: `error` is <code>[ListSubscriptionsErrorBody](pay_pal_server_sdk/errors/list_subscriptions_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2479,8 +2479,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the plan. |
-| <code>body</code> | <code>list&#91;[Patch](paypal/models/patch.py) \| [PatchDict](paypal/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>list&#91;[Patch](pay_pal_server_sdk/models/patch.py) \| [PatchDict](pay_pal_server_sdk/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2490,18 +2490,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [PatchBillingPlanErrorBody](paypal/errors/patch_billing_plan_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [PatchBillingPlanErrorBody](pay_pal_server_sdk/errors/patch_billing_plan_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[PatchBillingPlanErrorBody](paypal/errors/patch_billing_plan_error.py)</code>
+**On `Failure`**: `error` is <code>[PatchBillingPlanErrorBody](pay_pal_server_sdk/errors/patch_billing_plan_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2565,8 +2565,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID for the subscription. |
-| <code>body</code> | <code>list&#91;[Patch](paypal/models/patch.py) \| [PatchDict](paypal/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>list&#91;[Patch](pay_pal_server_sdk/models/patch.py) \| [PatchDict](pay_pal_server_sdk/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2576,18 +2576,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [PatchSubscriptionErrorBody](paypal/errors/patch_subscription_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [PatchSubscriptionErrorBody](pay_pal_server_sdk/errors/patch_subscription_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[PatchSubscriptionErrorBody](paypal/errors/patch_subscription_error.py)</code>
+**On `Failure`**: `error` is <code>[PatchSubscriptionErrorBody](pay_pal_server_sdk/errors/patch_subscription_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2651,8 +2651,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the subscription. |
-| <code>body</code> | <code>[ModifySubscriptionRequest](paypal/models/modify_subscription_request.py) \| [ModifySubscriptionRequestDict](paypal/models/modify_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ModifySubscriptionRequest](pay_pal_server_sdk/models/modify_subscription_request.py) \| [ModifySubscriptionRequestDict](pay_pal_server_sdk/models/modify_subscription_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2662,18 +2662,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[ModifySubscriptionResponse](paypal/models/modify_subscription_response.py), [ReviseSubscriptionErrorBody](paypal/errors/revise_subscription_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[ModifySubscriptionResponse](pay_pal_server_sdk/models/modify_subscription_response.py), [ReviseSubscriptionErrorBody](pay_pal_server_sdk/errors/revise_subscription_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ModifySubscriptionResponse](paypal/models/modify_subscription_response.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
+**On `Success`**: `payload` is <code>[ModifySubscriptionResponse](pay_pal_server_sdk/models/modify_subscription_response.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that shows subscription details.
 
-**On `Failure`**: `error` is <code>[ReviseSubscriptionErrorBody](paypal/errors/revise_subscription_error.py)</code>
+**On `Failure`**: `error` is <code>[ReviseSubscriptionErrorBody](pay_pal_server_sdk/errors/revise_subscription_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2737,8 +2737,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID of the subscription. |
-| <code>body</code> | <code>[SuspendSubscription](paypal/models/suspend_subscription.py) \| [SuspendSubscriptionDict](paypal/models/suspend_subscription.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[SuspendSubscription](pay_pal_server_sdk/models/suspend_subscription.py) \| [SuspendSubscriptionDict](pay_pal_server_sdk/models/suspend_subscription.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2748,18 +2748,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [SuspendSubscriptionErrorBody](paypal/errors/suspend_subscription_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [SuspendSubscriptionErrorBody](pay_pal_server_sdk/errors/suspend_subscription_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[SuspendSubscriptionErrorBody](paypal/errors/suspend_subscription_error.py)</code>
+**On `Failure`**: `error` is <code>[SuspendSubscriptionErrorBody](pay_pal_server_sdk/errors/suspend_subscription_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2823,8 +2823,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | The ID for the plan. |
-| <code>body</code> | <code>[UpdatePricingSchemesRequest](paypal/models/update_pricing_schemes_request.py) \| [UpdatePricingSchemesRequestDict](paypal/models/update_pricing_schemes_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[UpdatePricingSchemesRequest](pay_pal_server_sdk/models/update_pricing_schemes_request.py) \| [UpdatePricingSchemesRequestDict](pay_pal_server_sdk/models/update_pricing_schemes_request.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2834,18 +2834,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [UpdateBillingPlanPricingSchemesErrorBody](paypal/errors/update_billing_plan_pricing_schemes_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [UpdateBillingPlanPricingSchemesErrorBody](pay_pal_server_sdk/errors/update_billing_plan_pricing_schemes_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[UpdateBillingPlanPricingSchemesErrorBody](paypal/errors/update_billing_plan_pricing_schemes_error.py)</code>
+**On `Failure`**: `error` is <code>[UpdateBillingPlanPricingSchemesErrorBody](pay_pal_server_sdk/errors/update_billing_plan_pricing_schemes_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](paypal/models/subscription_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 401, 403, 404, 422, 500 | <code>[SubscriptionError](pay_pal_server_sdk/models/subscription_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2857,7 +2857,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## TransactionSearch
 
-> Source: [TransactionSearch](paypal/apis/transaction_search.py)
+> Source: [TransactionSearch](pay_pal_server_sdk/apis/transaction_search.py)
 
 <details>
 <summary><code>def search_balances(*, as_of_time: str | None = None, currency_code: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BalancesResponse, SearchBalancesErrorBody]</code></summary>
@@ -2913,8 +2913,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>as_of_time</code> | <code>str \| None</code> | List balances in the response at the date time provided, will return the last refreshed balance in the system when not provided.<br>**Default**: <code>None</code> |
-| <code>currency_code</code> | <code>str \| None</code> | Filters the transactions in the response by a [three-character ISO-4217 currency code](https://developer.paypal.com/api/rest/reference/currency-codes/) for the PayPal transaction currency.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>currency_code</code> | <code>str \| None</code> | Filters the transactions in the response by a [three-character ISO-4217 currency code](/api/rest/reference/currency-codes/) for the PayPal transaction currency.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2924,18 +2924,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[BalancesResponse](paypal/models/balances_response.py), [SearchBalancesErrorBody](paypal/errors/search_balances_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[BalancesResponse](pay_pal_server_sdk/models/balances_response.py), [SearchBalancesErrorBody](pay_pal_server_sdk/errors/search_balances_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BalancesResponse](paypal/models/balances_response.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that lists balances .
+**On `Success`**: `payload` is <code>[BalancesResponse](pay_pal_server_sdk/models/balances_response.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that lists balances .
 
-**On `Failure`**: `error` is <code>[SearchBalancesErrorBody](paypal/errors/search_balances_error.py)</code>
+**On `Failure`**: `error` is <code>[SearchBalancesErrorBody](pay_pal_server_sdk/errors/search_balances_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 500 | <code>[DefaultError](paypal/models/default_error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 403, 500 | <code>[DefaultError](pay_pal_server_sdk/models/default_error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3006,7 +3006,7 @@ match result:
 | <code>transaction_type</code> | <code>str \| None</code> | Filters the transactions in the response by a PayPal transaction event code. See [Transaction event codes](/docs/integration/direct/transaction-search/transaction-event-codes/).<br>**Default**: <code>None</code> |
 | <code>transaction_status</code> | <code>str \| None</code> | Filters the transactions in the response by a PayPal transaction status code. Value is: Status code Description D PayPal or merchant rules denied the transaction. P The transaction is pending. The transaction was created but waits for another payment process to complete, such as an ACH transaction, before the status changes to S. S The transaction successfully completed without a denial and after any pending statuses. V A successful transaction was reversed and funds were refunded to the original sender.<br>**Default**: <code>None</code> |
 | <code>transaction_amount</code> | <code>str \| None</code> | Filters the transactions in the response by a gross transaction amount range. Specify the range as ` TO `, where ` ` is the lower limit of the gross PayPal transaction amount and ` ` is the upper limit of the gross transaction amount. Specify the amounts in lower denominations. For example, to search for transactions from $5.00 to $10.05, specify `[500 TO 1005]`. Note:The values must be URL encoded.<br>**Default**: <code>None</code> |
-| <code>transaction_currency</code> | <code>str \| None</code> | Filters the transactions in the response by a [three-character ISO-4217 currency code](https://developer.paypal.com/api/rest/reference/currency-codes/) for the PayPal transaction currency.<br>**Default**: <code>None</code> |
+| <code>transaction_currency</code> | <code>str \| None</code> | Filters the transactions in the response by a [three-character ISO-4217 currency code](/api/rest/reference/currency-codes/) for the PayPal transaction currency.<br>**Default**: <code>None</code> |
 | <code>payment_instrument_type</code> | <code>str \| None</code> | Filters the transactions in the response by a payment instrument type. Value is either: CREDITCARD. Returns a direct credit card transaction with a corresponding value. DEBITCARD. Returns a debit card transaction with a corresponding value. If you omit this parameter, the API does not apply this filter.<br>**Default**: <code>None</code> |
 | <code>store_id</code> | <code>str \| None</code> | Filters the transactions in the response by a store ID.<br>**Default**: <code>None</code> |
 | <code>terminal_id</code> | <code>str \| None</code> | Filters the transactions in the response by a terminal ID.<br>**Default**: <code>None</code> |
@@ -3014,7 +3014,7 @@ match result:
 | <code>balance_affecting_records_only</code> | <code>str \| None</code> | Indicates whether the response includes only balance-impacting transactions or all transactions. Value is either: Y. The default. The response includes only balance transactions. N. The response includes all transactions.<br>**Default**: <code>"Y"</code> |
 | <code>page_size</code> | <code>int \| None</code> | The number of items to return in the response. So, the combination of `page=1` and `page_size=20` returns the first 20 items. The combination of `page=2` and `page_size=20` returns the next 20 items.<br>**Default**: <code>100</code> |
 | <code>page</code> | <code>int \| None</code> | The zero-relative start index of the entire list of items that are returned in the response. So, the combination of `page=1` and `page_size=20` returns the first 20 items.<br>**Default**: <code>1</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3024,11 +3024,11 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[SearchResponse](paypal/models/search_response.py), [RawError](paypal/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[SearchResponse](pay_pal_server_sdk/models/search_response.py), [RawError](pay_pal_server_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SearchResponse](paypal/models/search_response.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that lists transactions .
+**On `Success`**: `payload` is <code>[SearchResponse](pay_pal_server_sdk/models/search_response.py)</code> -- A successful request returns the HTTP `200 OK` status code and a JSON response body that lists transactions .
 
-**On `Failure`**: `error` is <code>[RawError](paypal/core/results.py)</code>
+**On `Failure`**: `error` is <code>[RawError](pay_pal_server_sdk/core/results.py)</code>
 
 </dd>
 </dl>
@@ -3040,7 +3040,7 @@ match result:
 
 ## Vault
 
-> Source: [Vault](paypal/apis/vault.py)
+> Source: [Vault](pay_pal_server_sdk/apis/vault.py)
 
 <details>
 <summary><code>def create_payment_token(body: PaymentTokenRequest | PaymentTokenRequestDict, *, pay_pal_request_id: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PaymentTokenResponse, CreatePaymentTokenErrorBody]</code></summary>
@@ -3099,9 +3099,9 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[PaymentTokenRequest](paypal/models/payment_token_request.py) \| [PaymentTokenRequestDict](paypal/models/payment_token_request.py)</code> | Payment Token creation with a financial instrument and an optional customer_id. |
+| <code>body</code> | <code>[PaymentTokenRequest](pay_pal_server_sdk/models/payment_token_request.py) \| [PaymentTokenRequestDict](pay_pal_server_sdk/models/payment_token_request.py)</code> | Payment Token creation with a financial instrument and an optional customer_id. |
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 3 hours.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3111,18 +3111,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[PaymentTokenResponse](paypal/models/payment_token_response.py), [CreatePaymentTokenErrorBody](paypal/errors/create_payment_token_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[PaymentTokenResponse](pay_pal_server_sdk/models/payment_token_response.py), [CreatePaymentTokenErrorBody](pay_pal_server_sdk/errors/create_payment_token_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[PaymentTokenResponse](paypal/models/payment_token_response.py)</code> -- Idempotent response for a successful creation of payment token.
+**On `Success`**: `payload` is <code>[PaymentTokenResponse](pay_pal_server_sdk/models/payment_token_response.py)</code> -- Idempotent response for a successful creation of payment token.
 
-**On `Failure`**: `error` is <code>[CreatePaymentTokenErrorBody](paypal/errors/create_payment_token_error.py)</code>
+**On `Failure`**: `error` is <code>[CreatePaymentTokenErrorBody](pay_pal_server_sdk/errors/create_payment_token_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 404, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 403, 404, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3189,9 +3189,9 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[SetupTokenRequest](paypal/models/setup_token_request.py) \| [SetupTokenRequestDict](paypal/models/setup_token_request.py)</code> | Setup Token creation with a instrument type optional financial instrument details and customer_id. |
+| <code>body</code> | <code>[SetupTokenRequest](pay_pal_server_sdk/models/setup_token_request.py) \| [SetupTokenRequestDict](pay_pal_server_sdk/models/setup_token_request.py)</code> | Setup Token creation with a instrument type optional financial instrument details and customer_id. |
 | <code>pay_pal_request_id</code> | <code>str \| None</code> | The server stores keys for 3 hours.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3201,18 +3201,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[SetupTokenResponse](paypal/models/setup_token_response.py), [CreateSetupTokenErrorBody](paypal/errors/create_setup_token_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[SetupTokenResponse](pay_pal_server_sdk/models/setup_token_response.py), [CreateSetupTokenErrorBody](pay_pal_server_sdk/errors/create_setup_token_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SetupTokenResponse](paypal/models/setup_token_response.py)</code> -- Idempotent response for a successful creation of setup token.
+**On `Success`**: `payload` is <code>[SetupTokenResponse](pay_pal_server_sdk/models/setup_token_response.py)</code> -- Idempotent response for a successful creation of setup token.
 
-**On `Failure`**: `error` is <code>[CreateSetupTokenErrorBody](paypal/errors/create_setup_token_error.py)</code>
+**On `Failure`**: `error` is <code>[CreateSetupTokenErrorBody](pay_pal_server_sdk/errors/create_setup_token_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 403, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3276,7 +3276,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | ID of the payment token. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3286,18 +3286,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;None, [DeletePaymentTokenErrorBody](paypal/errors/delete_payment_token_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;None, [DeletePaymentTokenErrorBody](pay_pal_server_sdk/errors/delete_payment_token_error.py)&#93;</code>
 
 **On `Success`**: the 2xx carries no content; `payload` is <code>None</code>
 
-**On `Failure`**: `error` is <code>[DeletePaymentTokenErrorBody](paypal/errors/delete_payment_token_error.py)</code>
+**On `Failure`**: `error` is <code>[DeletePaymentTokenErrorBody](pay_pal_server_sdk/errors/delete_payment_token_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 403, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3361,7 +3361,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | ID of the payment token. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3371,18 +3371,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[PaymentTokenResponse](paypal/models/payment_token_response.py), [GetPaymentTokenErrorBody](paypal/errors/get_payment_token_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[PaymentTokenResponse](pay_pal_server_sdk/models/payment_token_response.py), [GetPaymentTokenErrorBody](pay_pal_server_sdk/errors/get_payment_token_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[PaymentTokenResponse](paypal/models/payment_token_response.py)</code> -- Successful execution.
+**On `Success`**: `payload` is <code>[PaymentTokenResponse](pay_pal_server_sdk/models/payment_token_response.py)</code> -- Successful execution.
 
-**On `Failure`**: `error` is <code>[GetPaymentTokenErrorBody](paypal/errors/get_payment_token_error.py)</code>
+**On `Failure`**: `error` is <code>[GetPaymentTokenErrorBody](pay_pal_server_sdk/errors/get_payment_token_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 403, 404, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 403, 404, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3446,7 +3446,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | ID of the setup token. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3456,18 +3456,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[SetupTokenResponse](paypal/models/setup_token_response.py), [GetSetupTokenErrorBody](paypal/errors/get_setup_token_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[SetupTokenResponse](pay_pal_server_sdk/models/setup_token_response.py), [GetSetupTokenErrorBody](pay_pal_server_sdk/errors/get_setup_token_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SetupTokenResponse](paypal/models/setup_token_response.py)</code> -- Found requested setup-token, returned a payment method associated with the token.
+**On `Success`**: `payload` is <code>[SetupTokenResponse](pay_pal_server_sdk/models/setup_token_response.py)</code> -- Found requested setup-token, returned a payment method associated with the token.
 
-**On `Failure`**: `error` is <code>[GetSetupTokenErrorBody](paypal/errors/get_setup_token_error.py)</code>
+**On `Failure`**: `error` is <code>[GetSetupTokenErrorBody](pay_pal_server_sdk/errors/get_setup_token_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 403, 404, 422, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 403, 404, 422, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -3534,7 +3534,7 @@ match result:
 | <code>page_size</code> | <code>int \| None</code> | A non-negative, non-zero integer indicating the maximum number of results to return at one time.<br>**Default**: <code>5</code> |
 | <code>page</code> | <code>int \| None</code> | A non-negative, non-zero integer representing the page of the results.<br>**Default**: <code>1</code> |
 | <code>total_required</code> | <code>bool \| None</code> | A boolean indicating total number of items (total_items) and pages (total_pages) are expected to be returned in the response.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](paypal/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](pay_pal_server_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3544,18 +3544,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](paypal/core/results.py)&#91;[CustomerVaultPaymentTokensResponse](paypal/models/customer_vault_payment_tokens_response.py), [ListCustomerPaymentTokensErrorBody](paypal/errors/list_customer_payment_tokens_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](pay_pal_server_sdk/core/results.py)&#91;[CustomerVaultPaymentTokensResponse](pay_pal_server_sdk/models/customer_vault_payment_tokens_response.py), [ListCustomerPaymentTokensErrorBody](pay_pal_server_sdk/errors/list_customer_payment_tokens_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CustomerVaultPaymentTokensResponse](paypal/models/customer_vault_payment_tokens_response.py)</code> -- Successful execution.
+**On `Success`**: `payload` is <code>[CustomerVaultPaymentTokensResponse](pay_pal_server_sdk/models/customer_vault_payment_tokens_response.py)</code> -- Successful execution.
 
-**On `Failure`**: `error` is <code>[ListCustomerPaymentTokensErrorBody](paypal/errors/list_customer_payment_tokens_error.py)</code>
+**On `Failure`**: `error` is <code>[ListCustomerPaymentTokensErrorBody](pay_pal_server_sdk/errors/list_customer_payment_tokens_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 500 | <code>[Error](paypal/models/error.py)</code> |
-| anything unmapped | <code>[RawError](paypal/core/results.py)</code> |
+| 400, 403, 500 | <code>[Error](pay_pal_server_sdk/models/error.py)</code> |
+| anything unmapped | <code>[RawError](pay_pal_server_sdk/core/results.py)</code> |
 
 </dd>
 </dl>

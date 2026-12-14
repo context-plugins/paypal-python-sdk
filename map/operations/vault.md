@@ -2,9 +2,9 @@
 
 # Vault — operations
 
-Accessor: `client.vault` · Source: `paypal/apis/vault.py` · 6 operations
+Accessor: `client.vault` · Source: `pay_pal_server_sdk/apis/vault.py` · 6 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.vault.create_payment_token
 
@@ -20,11 +20,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PaymentTokenRequest` | `paypal/models/payment_token_request.py` |
-| `PaymentTokenRequestDict` | `paypal/models/payment_token_request.py` |
-| `PaymentTokenResponse` | `paypal/models/payment_token_response.py` |
-| `CreatePaymentTokenErrorBody` | `paypal/errors/create_payment_token_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `PaymentTokenRequest` | `pay_pal_server_sdk/models/payment_token_request.py` |
+| `PaymentTokenRequestDict` | `pay_pal_server_sdk/models/payment_token_request.py` |
+| `PaymentTokenResponse` | `pay_pal_server_sdk/models/payment_token_response.py` |
+| `CreatePaymentTokenErrorBody` | `pay_pal_server_sdk/errors/create_payment_token_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.vault.create_setup_token
 
@@ -40,11 +40,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SetupTokenRequest` | `paypal/models/setup_token_request.py` |
-| `SetupTokenRequestDict` | `paypal/models/setup_token_request.py` |
-| `SetupTokenResponse` | `paypal/models/setup_token_response.py` |
-| `CreateSetupTokenErrorBody` | `paypal/errors/create_setup_token_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `SetupTokenRequest` | `pay_pal_server_sdk/models/setup_token_request.py` |
+| `SetupTokenRequestDict` | `pay_pal_server_sdk/models/setup_token_request.py` |
+| `SetupTokenResponse` | `pay_pal_server_sdk/models/setup_token_response.py` |
+| `CreateSetupTokenErrorBody` | `pay_pal_server_sdk/errors/create_setup_token_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.vault.delete_payment_token
 
@@ -60,8 +60,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeletePaymentTokenErrorBody` | `paypal/errors/delete_payment_token_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `DeletePaymentTokenErrorBody` | `pay_pal_server_sdk/errors/delete_payment_token_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.vault.get_payment_token
 
@@ -77,9 +77,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PaymentTokenResponse` | `paypal/models/payment_token_response.py` |
-| `GetPaymentTokenErrorBody` | `paypal/errors/get_payment_token_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `PaymentTokenResponse` | `pay_pal_server_sdk/models/payment_token_response.py` |
+| `GetPaymentTokenErrorBody` | `pay_pal_server_sdk/errors/get_payment_token_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.vault.get_setup_token
 
@@ -95,9 +95,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SetupTokenResponse` | `paypal/models/setup_token_response.py` |
-| `GetSetupTokenErrorBody` | `paypal/errors/get_setup_token_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `SetupTokenResponse` | `pay_pal_server_sdk/models/setup_token_response.py` |
+| `GetSetupTokenErrorBody` | `pay_pal_server_sdk/errors/get_setup_token_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.vault.list_customer_payment_tokens
 
@@ -113,7 +113,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CustomerVaultPaymentTokensResponse` | `paypal/models/customer_vault_payment_tokens_response.py` |
-| `ListCustomerPaymentTokensErrorBody` | `paypal/errors/list_customer_payment_tokens_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `CustomerVaultPaymentTokensResponse` | `pay_pal_server_sdk/models/customer_vault_payment_tokens_response.py` |
+| `ListCustomerPaymentTokensErrorBody` | `pay_pal_server_sdk/errors/list_customer_payment_tokens_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 

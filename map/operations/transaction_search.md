@@ -2,9 +2,9 @@
 
 # TransactionSearch — operations
 
-Accessor: `client.transaction_search` · Source: `paypal/apis/transaction_search.py` · 2 operations
+Accessor: `client.transaction_search` · Source: `pay_pal_server_sdk/apis/transaction_search.py` · 2 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.transaction_search.search_balances
 
@@ -19,9 +19,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `BalancesResponse` | `paypal/models/balances_response.py` |
-| `SearchBalancesErrorBody` | `paypal/errors/search_balances_error.py` |
-| `DefaultError` | `paypal/models/default_error.py` |
+| `BalancesResponse` | `pay_pal_server_sdk/models/balances_response.py` |
+| `SearchBalancesErrorBody` | `pay_pal_server_sdk/errors/search_balances_error.py` |
+| `DefaultError` | `pay_pal_server_sdk/models/default_error.py` |
 
 ### client.transaction_search.search_transactions
 
@@ -36,5 +36,5 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SearchResponse` | `paypal/models/search_response.py` |
+| `SearchResponse` | `pay_pal_server_sdk/models/search_response.py` |
 

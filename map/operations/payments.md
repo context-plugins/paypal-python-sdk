@@ -2,9 +2,9 @@
 
 # Payments — operations
 
-Accessor: `client.payments` · Source: `paypal/apis/payments.py` · 7 operations
+Accessor: `client.payments` · Source: `pay_pal_server_sdk/apis/payments.py` · 7 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.payments.capture_authorized_payment
 
@@ -20,11 +20,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CaptureRequest` | `paypal/models/capture_request.py` |
-| `CaptureRequestDict` | `paypal/models/capture_request.py` |
-| `CapturedPayment` | `paypal/models/captured_payment.py` |
-| `CaptureAuthorizedPaymentErrorBody` | `paypal/errors/capture_authorized_payment_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `CaptureRequest` | `pay_pal_server_sdk/models/capture_request.py` |
+| `CaptureRequestDict` | `pay_pal_server_sdk/models/capture_request.py` |
+| `CapturedPayment` | `pay_pal_server_sdk/models/captured_payment.py` |
+| `CaptureAuthorizedPaymentErrorBody` | `pay_pal_server_sdk/errors/capture_authorized_payment_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.payments.get_authorized_payment
 
@@ -40,9 +40,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PaymentAuthorization` | `paypal/models/payment_authorization.py` |
-| `GetAuthorizedPaymentErrorBody` | `paypal/errors/get_authorized_payment_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `PaymentAuthorization` | `pay_pal_server_sdk/models/payment_authorization.py` |
+| `GetAuthorizedPaymentErrorBody` | `pay_pal_server_sdk/errors/get_authorized_payment_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.payments.get_captured_payment
 
@@ -58,9 +58,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CapturedPayment` | `paypal/models/captured_payment.py` |
-| `GetCapturedPaymentErrorBody` | `paypal/errors/get_captured_payment_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `CapturedPayment` | `pay_pal_server_sdk/models/captured_payment.py` |
+| `GetCapturedPaymentErrorBody` | `pay_pal_server_sdk/errors/get_captured_payment_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.payments.get_refund
 
@@ -76,9 +76,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Refund` | `paypal/models/refund.py` |
-| `GetRefundErrorBody` | `paypal/errors/get_refund_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `Refund` | `pay_pal_server_sdk/models/refund.py` |
+| `GetRefundErrorBody` | `pay_pal_server_sdk/errors/get_refund_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.payments.reauthorize_payment
 
@@ -94,11 +94,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ReauthorizeRequest` | `paypal/models/reauthorize_request.py` |
-| `ReauthorizeRequestDict` | `paypal/models/reauthorize_request.py` |
-| `PaymentAuthorization` | `paypal/models/payment_authorization.py` |
-| `ReauthorizePaymentErrorBody` | `paypal/errors/reauthorize_payment_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `ReauthorizeRequest` | `pay_pal_server_sdk/models/reauthorize_request.py` |
+| `ReauthorizeRequestDict` | `pay_pal_server_sdk/models/reauthorize_request.py` |
+| `PaymentAuthorization` | `pay_pal_server_sdk/models/payment_authorization.py` |
+| `ReauthorizePaymentErrorBody` | `pay_pal_server_sdk/errors/reauthorize_payment_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.payments.refund_captured_payment
 
@@ -114,11 +114,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `RefundRequest` | `paypal/models/refund_request.py` |
-| `RefundRequestDict` | `paypal/models/refund_request.py` |
-| `Refund` | `paypal/models/refund.py` |
-| `RefundCapturedPaymentErrorBody` | `paypal/errors/refund_captured_payment_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `RefundRequest` | `pay_pal_server_sdk/models/refund_request.py` |
+| `RefundRequestDict` | `pay_pal_server_sdk/models/refund_request.py` |
+| `Refund` | `pay_pal_server_sdk/models/refund.py` |
+| `RefundCapturedPaymentErrorBody` | `pay_pal_server_sdk/errors/refund_captured_payment_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 
 ### client.payments.void_payment
 
@@ -134,7 +134,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PaymentAuthorization` | `paypal/models/payment_authorization.py` |
-| `VoidPaymentErrorBody` | `paypal/errors/void_payment_error.py` |
-| `Error` | `paypal/models/error.py` |
+| `PaymentAuthorization` | `pay_pal_server_sdk/models/payment_authorization.py` |
+| `VoidPaymentErrorBody` | `pay_pal_server_sdk/errors/void_payment_error.py` |
+| `Error` | `pay_pal_server_sdk/models/error.py` |
 

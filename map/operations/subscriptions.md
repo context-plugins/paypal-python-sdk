@@ -2,9 +2,9 @@
 
 # Subscriptions — operations
 
-Accessor: `client.subscriptions` · Source: `paypal/apis/subscriptions.py` · 17 operations
+Accessor: `client.subscriptions` · Source: `pay_pal_server_sdk/apis/subscriptions.py` · 17 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.subscriptions.activate_billing_plan
 
@@ -20,8 +20,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ActivateBillingPlanErrorBody` | `paypal/errors/activate_billing_plan_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `ActivateBillingPlanErrorBody` | `pay_pal_server_sdk/errors/activate_billing_plan_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.activate_subscription
 
@@ -37,10 +37,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ActivateSubscriptionRequest` | `paypal/models/activate_subscription_request.py` |
-| `ActivateSubscriptionRequestDict` | `paypal/models/activate_subscription_request.py` |
-| `ActivateSubscriptionErrorBody` | `paypal/errors/activate_subscription_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `ActivateSubscriptionRequest` | `pay_pal_server_sdk/models/activate_subscription_request.py` |
+| `ActivateSubscriptionRequestDict` | `pay_pal_server_sdk/models/activate_subscription_request.py` |
+| `ActivateSubscriptionErrorBody` | `pay_pal_server_sdk/errors/activate_subscription_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.cancel_subscription
 
@@ -56,10 +56,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CancelSubscriptionRequest` | `paypal/models/cancel_subscription_request.py` |
-| `CancelSubscriptionRequestDict` | `paypal/models/cancel_subscription_request.py` |
-| `CancelSubscriptionErrorBody` | `paypal/errors/cancel_subscription_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `CancelSubscriptionRequest` | `pay_pal_server_sdk/models/cancel_subscription_request.py` |
+| `CancelSubscriptionRequestDict` | `pay_pal_server_sdk/models/cancel_subscription_request.py` |
+| `CancelSubscriptionErrorBody` | `pay_pal_server_sdk/errors/cancel_subscription_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.capture_subscription
 
@@ -75,11 +75,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CaptureSubscriptionRequest` | `paypal/models/capture_subscription_request.py` |
-| `CaptureSubscriptionRequestDict` | `paypal/models/capture_subscription_request.py` |
-| `SubscriptionTransactionDetails` | `paypal/models/subscription_transaction_details.py` |
-| `CaptureSubscriptionErrorBody` | `paypal/errors/capture_subscription_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `CaptureSubscriptionRequest` | `pay_pal_server_sdk/models/capture_subscription_request.py` |
+| `CaptureSubscriptionRequestDict` | `pay_pal_server_sdk/models/capture_subscription_request.py` |
+| `SubscriptionTransactionDetails` | `pay_pal_server_sdk/models/subscription_transaction_details.py` |
+| `CaptureSubscriptionErrorBody` | `pay_pal_server_sdk/errors/capture_subscription_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.create_billing_plan
 
@@ -94,11 +94,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PlanRequest` | `paypal/models/plan_request.py` |
-| `PlanRequestDict` | `paypal/models/plan_request.py` |
-| `BillingPlan` | `paypal/models/billing_plan.py` |
-| `CreateBillingPlanErrorBody` | `paypal/errors/create_billing_plan_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `PlanRequest` | `pay_pal_server_sdk/models/plan_request.py` |
+| `PlanRequestDict` | `pay_pal_server_sdk/models/plan_request.py` |
+| `BillingPlan` | `pay_pal_server_sdk/models/billing_plan.py` |
+| `CreateBillingPlanErrorBody` | `pay_pal_server_sdk/errors/create_billing_plan_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.create_subscription
 
@@ -113,11 +113,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `CreateSubscriptionRequest` | `paypal/models/create_subscription_request.py` |
-| `CreateSubscriptionRequestDict` | `paypal/models/create_subscription_request.py` |
-| `Subscription` | `paypal/models/subscription.py` |
-| `CreateSubscriptionErrorBody` | `paypal/errors/create_subscription_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `CreateSubscriptionRequest` | `pay_pal_server_sdk/models/create_subscription_request.py` |
+| `CreateSubscriptionRequestDict` | `pay_pal_server_sdk/models/create_subscription_request.py` |
+| `Subscription` | `pay_pal_server_sdk/models/subscription.py` |
+| `CreateSubscriptionErrorBody` | `pay_pal_server_sdk/errors/create_subscription_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.deactivate_billing_plan
 
@@ -133,8 +133,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `DeactivateBillingPlanErrorBody` | `paypal/errors/deactivate_billing_plan_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `DeactivateBillingPlanErrorBody` | `pay_pal_server_sdk/errors/deactivate_billing_plan_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.get_billing_plan
 
@@ -150,9 +150,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `BillingPlan` | `paypal/models/billing_plan.py` |
-| `GetBillingPlanErrorBody` | `paypal/errors/get_billing_plan_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `BillingPlan` | `pay_pal_server_sdk/models/billing_plan.py` |
+| `GetBillingPlanErrorBody` | `pay_pal_server_sdk/errors/get_billing_plan_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.get_subscription
 
@@ -168,9 +168,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Subscription` | `paypal/models/subscription.py` |
-| `GetSubscriptionErrorBody` | `paypal/errors/get_subscription_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `Subscription` | `pay_pal_server_sdk/models/subscription.py` |
+| `GetSubscriptionErrorBody` | `pay_pal_server_sdk/errors/get_subscription_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.list_billing_plans
 
@@ -185,9 +185,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `PlanCollection` | `paypal/models/plan_collection.py` |
-| `ListBillingPlansErrorBody` | `paypal/errors/list_billing_plans_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `PlanCollection` | `pay_pal_server_sdk/models/plan_collection.py` |
+| `ListBillingPlansErrorBody` | `pay_pal_server_sdk/errors/list_billing_plans_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.list_subscription_transactions
 
@@ -203,16 +203,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `TransactionsList` | `paypal/models/transactions_list.py` |
-| `ListSubscriptionTransactionsErrorBody` | `paypal/errors/list_subscription_transactions_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `TransactionsList` | `pay_pal_server_sdk/models/transactions_list.py` |
+| `ListSubscriptionTransactionsErrorBody` | `pay_pal_server_sdk/errors/list_subscription_transactions_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.list_subscriptions
 
 - **Route**: `GET /v1/billing/subscriptions`
 - **Auth**: `oauth2`
 - **Signature**: `def list_subscriptions(*, plan_ids: str | None = None, statuses: str | None = None, created_after: str | None = None, created_before: str | None = None, status_updated_before: str | None = None, status_updated_after: str | None = None, filter_: str | None = None, page_size: int | None = 10, page: int | None = 1, customer_ids: list[str] | None = None, request_options: RequestOptionsOrDict | None = None)`
-- **Params**: `plan_ids` — query · `statuses` — query · `created_after` — query · `created_before` — query · `status_updated_before` — query · `status_updated_after` — query · `filter_` — query `filter` · `page_size` — query · `page` — query · `customer_ids` — query
+- **Params**: `plan_ids` — query · `statuses` — query · `created_after` — query · `created_before` — query · `status_updated_before` — query · `status_updated_after` — query · `filter_` — query `filter` · `page_size` — query · `page` — query · `customer_ids` — query (comma-separated)
 - **Returns (parsed)**: `SubscriptionCollection`
 - **Returns (raw)**: `ApiResult[SubscriptionCollection, ListSubscriptionsErrorBody]`
 - **Error**: `ListSubscriptionsErrorBody` — **Case A (typed)**
@@ -220,9 +220,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SubscriptionCollection` | `paypal/models/subscription_collection.py` |
-| `ListSubscriptionsErrorBody` | `paypal/errors/list_subscriptions_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `SubscriptionCollection` | `pay_pal_server_sdk/models/subscription_collection.py` |
+| `ListSubscriptionsErrorBody` | `pay_pal_server_sdk/errors/list_subscriptions_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.patch_billing_plan
 
@@ -238,10 +238,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Patch` | `paypal/models/patch.py` |
-| `PatchDict` | `paypal/models/patch.py` |
-| `PatchBillingPlanErrorBody` | `paypal/errors/patch_billing_plan_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `Patch` | `pay_pal_server_sdk/models/patch.py` |
+| `PatchDict` | `pay_pal_server_sdk/models/patch.py` |
+| `PatchBillingPlanErrorBody` | `pay_pal_server_sdk/errors/patch_billing_plan_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.patch_subscription
 
@@ -257,10 +257,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Patch` | `paypal/models/patch.py` |
-| `PatchDict` | `paypal/models/patch.py` |
-| `PatchSubscriptionErrorBody` | `paypal/errors/patch_subscription_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `Patch` | `pay_pal_server_sdk/models/patch.py` |
+| `PatchDict` | `pay_pal_server_sdk/models/patch.py` |
+| `PatchSubscriptionErrorBody` | `pay_pal_server_sdk/errors/patch_subscription_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.revise_subscription
 
@@ -276,11 +276,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `ModifySubscriptionRequest` | `paypal/models/modify_subscription_request.py` |
-| `ModifySubscriptionRequestDict` | `paypal/models/modify_subscription_request.py` |
-| `ModifySubscriptionResponse` | `paypal/models/modify_subscription_response.py` |
-| `ReviseSubscriptionErrorBody` | `paypal/errors/revise_subscription_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `ModifySubscriptionRequest` | `pay_pal_server_sdk/models/modify_subscription_request.py` |
+| `ModifySubscriptionRequestDict` | `pay_pal_server_sdk/models/modify_subscription_request.py` |
+| `ModifySubscriptionResponse` | `pay_pal_server_sdk/models/modify_subscription_response.py` |
+| `ReviseSubscriptionErrorBody` | `pay_pal_server_sdk/errors/revise_subscription_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.suspend_subscription
 
@@ -296,10 +296,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `SuspendSubscription` | `paypal/models/suspend_subscription.py` |
-| `SuspendSubscriptionDict` | `paypal/models/suspend_subscription.py` |
-| `SuspendSubscriptionErrorBody` | `paypal/errors/suspend_subscription_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `SuspendSubscription` | `pay_pal_server_sdk/models/suspend_subscription.py` |
+| `SuspendSubscriptionDict` | `pay_pal_server_sdk/models/suspend_subscription.py` |
+| `SuspendSubscriptionErrorBody` | `pay_pal_server_sdk/errors/suspend_subscription_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
 ### client.subscriptions.update_billing_plan_pricing_schemes
 
@@ -315,8 +315,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `UpdatePricingSchemesRequest` | `paypal/models/update_pricing_schemes_request.py` |
-| `UpdatePricingSchemesRequestDict` | `paypal/models/update_pricing_schemes_request.py` |
-| `UpdateBillingPlanPricingSchemesErrorBody` | `paypal/errors/update_billing_plan_pricing_schemes_error.py` |
-| `SubscriptionError` | `paypal/models/subscription_error.py` |
+| `UpdatePricingSchemesRequest` | `pay_pal_server_sdk/models/update_pricing_schemes_request.py` |
+| `UpdatePricingSchemesRequestDict` | `pay_pal_server_sdk/models/update_pricing_schemes_request.py` |
+| `UpdateBillingPlanPricingSchemesErrorBody` | `pay_pal_server_sdk/errors/update_billing_plan_pricing_schemes_error.py` |
+| `SubscriptionError` | `pay_pal_server_sdk/models/subscription_error.py` |
 
